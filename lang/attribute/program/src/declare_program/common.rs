@@ -124,7 +124,10 @@ pub fn convert_idl_type_def_to_ts(
     };
 
     let attrs = {
-        let debug_attr = quote!(#[derive(Debug)]);
+        let debug_attr = match &ty_def.serialization {
+            IdlSerialization::BytemuckUnsafe => quote!(),
+            _ => quote!(#[derive(Debug)]),
+        };
 
         let default_attr =
             can_derive_default(ty_def, ty_defs).then_some(quote!(#[derive(Default)]));
